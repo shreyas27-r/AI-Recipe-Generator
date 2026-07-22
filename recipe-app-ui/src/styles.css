@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fdf6ec;
+  background-image: radial-gradient(circle at 20% 0%, #ffe9d6 0%, transparent 45%), radial-gradient(circle at 100% 20%, #ffe0e0 0%, transparent 40%);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #3a2e2c;
+  min-height: 100vh;
+}
+
+nav {
+  padding: 18px 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+  nav a {
+    color: #b5502e;
+    text-decoration: none;
+    margin-right: 16px;
+  }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+router-outlet + *,
+app-suggest, app-favorites {
+  display: block;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}

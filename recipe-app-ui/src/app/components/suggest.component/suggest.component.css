@@ -1,0 +1,136 @@
+h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #b5502e;
+  margin: 12px 0 6px;
+}
+
+  h1::after {
+    margin-left: 10px;
+    font-size: 1.6rem;
+  }
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 28px;
+}
+
+  .search-bar input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 2px solid #f0ddc8;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #fffdf9;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+    .search-bar input:focus {
+      outline: none;
+      border-color: #e8935c;
+      box-shadow: 0 0 0 4px rgba(232, 147, 92, 0.15);
+    }
+
+    .search-bar input::placeholder {
+      color: #c2a98f;
+    }
+
+.error {
+  background: #fdeaea;
+  color: #c0392b;
+  border: 1px solid #f3c6c6;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.recipe-card {
+  border: none;
+  border-radius: 16px;
+  margin: 18px 0;
+  padding: 22px 24px;
+  background: #fffdf9;
+  box-shadow: 0 4px 18px rgba(180, 100, 60, 0.08);
+  border-left: 5px solid #e8935c;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+  .recipe-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(180, 100, 60, 0.14);
+  }
+
+  .recipe-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    margin: 0 0 6px;
+    color: #3a2e2c;
+  }
+
+.description {
+  color: #8a746a;
+  font-size: 0.92rem;
+  margin: 0 0 14px;
+  font-style: italic;
+}
+
+.recipe-card h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e8935c;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+
+.recipe-card ul,
+.recipe-card ol {
+  margin: 0 0 6px;
+  padding-left: 22px;
+}
+
+.recipe-card li {
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.recipe-card ul li::marker {
+  color: #e8935c;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f2a65a, #e8935c);
+  color: white;
+  box-shadow: 0 4px 12px rgba(232, 147, 92, 0.35);
+  margin-top: 16px;
+}
+
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(232, 147, 92, 0.45);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn-primary:disabled {
+    background: #e3d9cd;
+    color: #a99c8f;
+    box-shadow: none;
+    cursor: not-allowed;
+  }

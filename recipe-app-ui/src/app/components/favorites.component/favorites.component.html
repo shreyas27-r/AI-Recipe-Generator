@@ -1,45 +1,47 @@
 <h1>My Favorites</h1>
 
-@if (favorites().length === 0) { <p>No favorites saved yet.</p> }
+@if (favorites().length === 0) {
+<p class="empty-state">No favorites saved yet.</p>
+}
 
 @for (f of favorites(); track f.id) {
-<div style="border:1px solid #ccc; margin:12px 0; padding:12px;">
+<div class="recipe-card">
   <h3>{{ f.title }}</h3>
-  <p>{{ f.description }}</p>
-  <div>
+  <p class="description">{{ f.description }}</p>
+
+  <div class="stars">
     @for (star of stars; track star) {
-    <span (click)="rate(f, star)"
-          [innerHTML]="f.rating && star <= f.rating ? '&#9733;' : '&#9734;'">
-    </span>
+    <span class="star"
+          [class.filled]="f.rating && star <= f.rating"
+          (click)="rate(f, star)"
+          [innerHTML]="f.rating && star <= f.rating ? '&#9733;' : '&#9734;'"></span>
     }
-    @if(selectedRecipe()?.id === f.id) {
-    <hr>
+  </div>
 
-    <h2>{{ selectedRecipe()!.title }}</h2>
-
-    <p>{{ selectedRecipe()!.description }}</p>
-
-    <h3>Ingredients</h3>
-
+  @if (selectedRecipe()?.id === f.id) {
+  <div class="details">
+    <hr />
+    <h4>Ingredients</h4>
     <ul>
-      @for(item of selectedRecipe()!.ingredients; track item) {
+      @for (item of selectedRecipe()!.ingredients; track item) {
       <li>{{ item }}</li>
       }
     </ul>
 
-    <h3>Instructions</h3>
-
+    <h4>Instructions</h4>
     <ol>
-      @for(step of selectedRecipe()!.instructions; track step) {
+      @for (step of selectedRecipe()!.instructions; track step) {
       <li>{{ step }}</li>
       }
     </ol>
-
-    }
   </div>
-  <button (click)="remove(f.id)">Delete</button>
-  <button (click)="viewDetails(f.id)">
-    {{ selectedRecipe()?.id === f.id ? 'Hide Details' : 'View Details' }}
-  </button>
+  }
+
+  <div class="actions">
+    <button class="btn-secondary" (click)="viewDetails(f.id)">
+      {{ selectedRecipe()?.id === f.id ? 'Hide Details' : 'View Details' }}
+    </button>
+    <button class="btn-danger" (click)="remove(f.id)">Delete</button>
+  </div>
 </div>
 }
