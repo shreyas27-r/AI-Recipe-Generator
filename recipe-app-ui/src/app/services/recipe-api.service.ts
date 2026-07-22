@@ -33,4 +33,8 @@ export class RecipeApiService {
   deleteFavorite(id: number) {
     return this.http.delete<void>(`${this.base}/favorites/${id}`);
   }
+
+  getById(id: number) {
+    return this.http.get<FavoriteRecipe>(`${this.base}/favorites/${id}`)
+  }
 }

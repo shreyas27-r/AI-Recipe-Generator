@@ -11,6 +11,8 @@ import { RecipeApiService } from '../../services/recipe-api.service';
 export class FavoritesComponent implements OnInit {
   private readonly api = inject(RecipeApiService);
   favorites = signal<FavoriteRecipe[]>([]);
+  selectedRecipe = signal<FavoriteRecipe | null>(null);
+
   stars = [1, 2, 3, 4, 5];
 
   ngOnInit() {
@@ -26,6 +28,17 @@ export class FavoritesComponent implements OnInit {
   remove(id: number) {
     this.api.deleteFavorite(id).subscribe(() => {
       this.favorites.update((list) => list.filter((f) => f.id !== id));
+    });
+  }
+
+  viewDetails(id: number) {
+    if (this.selectedRecipe()?.id === id) {
+      this.selectedRecipe.set(null);
+      return;
+    }
+
+    this.api.getById(id).subscribe(recipe => {
+      this.selectedRecipe.set(recipe);
     });
   }
 }
