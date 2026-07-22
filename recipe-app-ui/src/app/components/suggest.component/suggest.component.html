@@ -1,0 +1,22 @@
+<h1>What's in your fridge?</h1>
+<input [ngModel]="ingredients()" (ngModelChange)="ingredients.set($event)"
+       placeholder="chicken, spinach, garlic, rice" (keyup.enter)="search()" />
+<button (click)="search()" [disabled]="isLoading()">
+  {{ isLoading() ? 'Thinking…' : 'Get Recipes' }}
+</button>
+
+@if (error()) { <p style="color:red">{{ error() }}</p> }
+
+@for (s of suggestions(); track s.title) {
+<div style="border:1px solid #ccc; margin:12px 0; padding:12px;">
+  <h3>{{ s.title }}</h3>
+  <p>{{ s.description }}</p>
+  <strong>Ingredients</strong>
+  <ul>@for (i of s.ingredients; track i) { <li>{{ i }}</li> }</ul>
+  <strong>Instructions</strong>
+  <ol>@for (step of s.instructions; track step) { <li>{{ step }}</li> }</ol>
+  <button (click)="save(s)" [disabled]="savedTitles().has(s.title)">
+    {{ savedTitles().has(s.title) ? 'Saved ✓' : 'Save as Favorite' }}
+  </button>
+</div>
+}

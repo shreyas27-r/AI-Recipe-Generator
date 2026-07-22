@@ -1,0 +1,18 @@
+<h1>My Favorites</h1>
+
+@if (favorites().length === 0) { <p>No favorites saved yet.</p> }
+
+@for (f of favorites(); track f.id) {
+<div style="border:1px solid #ccc; margin:12px 0; padding:12px;">
+  <h3>{{ f.title }}</h3>
+  <p>{{ f.description }}</p>
+  <div>
+    @for (star of stars; track star) {
+    <span (click)="rate(f, star)" style="cursor:pointer; font-size:20px;">
+      {{ f.rating && star <= f.rating ? '★' : '☆' }}
+    </span>
+    }
+  </div>
+  <button (click)="remove(f.id)">Delete</button>
+</div>
+}
