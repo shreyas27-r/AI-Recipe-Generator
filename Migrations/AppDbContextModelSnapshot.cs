@@ -37,6 +37,9 @@ namespace AI_Recipe_Generator.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("IngredientsJson")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

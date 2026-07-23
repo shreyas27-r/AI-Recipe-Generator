@@ -11,6 +11,7 @@
         public required string InstructionsJson { get; set; }
 
         public required string SourceIngredients { get; set; } // what the user originally typed
+        public string? ImageUrl { get; set; }
         public int? Rating { get; set; } // 1-5, null until rated
         public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     }

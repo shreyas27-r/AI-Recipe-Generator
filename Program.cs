@@ -18,6 +18,8 @@ builder.Services.AddHttpClient<IRecipeAiService, GroqRecipeAiService>(client =>
     client.Timeout = TimeSpan.FromSeconds(60);
 });
 
+builder.Services.AddHttpClient<IImageSearchService, PexelsImageSearchService>();
+
 const string CorsPolicy = "AllowAngularApp";
 builder.Services.AddCors(options =>
 {

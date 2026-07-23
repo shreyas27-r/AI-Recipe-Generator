@@ -3,10 +3,10 @@
 <div class="search-bar">
   <input [ngModel]="ingredients()"
          (ngModelChange)="ingredients.set($event)"
-         placeholder="chicken, spinach, garlic, rice"
+         placeholder="(garlic, rice, curd...)"
          (keyup.enter)="search()" />
   <button class="btn-primary" (click)="search()" [disabled]="isLoading()">
-    {{ isLoading() ? 'Thinking…' : 'Get Recipes' }}
+    {{ isLoading() ? 'Cooking…' : 'Get Recipes' }}
   </button>
 </div>
 
@@ -16,15 +16,18 @@
 
 @for (s of suggestions(); track s.title) {
 <div class="recipe-card">
+  <img class="recipe-image"
+       [src]="s.imageUrl || 'assets/placeholder-food.jpg'"
+       [alt]="s.title" />
   <h3>{{ s.title }}</h3>
   <p class="description">{{ s.description }}</p>
 
   <h4>Ingredients</h4>
-  <ul>
+  <div class="ingredients-list">
     @for (i of s.ingredients; track i) {
-    <li>{{ i }}</li>
+    <span class="ingredient-chip">{{ i }}</span>
     }
-  </ul>
+  </div>
 
   <h4>Instructions</h4>
   <ol>

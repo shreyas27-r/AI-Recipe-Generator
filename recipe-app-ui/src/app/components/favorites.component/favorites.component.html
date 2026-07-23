@@ -6,7 +6,13 @@
 
 @for (f of favorites(); track f.id) {
 <div class="recipe-card">
+
+  <img class="recipe-image"
+       [src]="f.imageUrl || 'assets/placeholder-food.jpg'"
+       [alt]="f.title" />
+
   <h3>{{ f.title }}</h3>
+
   <p class="description">{{ f.description }}</p>
 
   <div class="stars">
@@ -14,26 +20,32 @@
     <span class="star"
           [class.filled]="f.rating && star <= f.rating"
           (click)="rate(f, star)"
-          [innerHTML]="f.rating && star <= f.rating ? '&#9733;' : '&#9734;'"></span>
+          [innerHTML]="f.rating && star <= f.rating ? '&#9733;' : '&#9734;'">
+    </span>
     }
   </div>
 
   @if (selectedRecipe()?.id === f.id) {
   <div class="details">
+
     <hr />
+
     <h4>Ingredients</h4>
-    <ul>
+
+    <div class="ingredients-list">
       @for (item of selectedRecipe()!.ingredients; track item) {
-      <li>{{ item }}</li>
+      <span class="ingredient-chip">{{ item }}</span>
       }
-    </ul>
+    </div>
 
     <h4>Instructions</h4>
+
     <ol>
       @for (step of selectedRecipe()!.instructions; track step) {
       <li>{{ step }}</li>
       }
     </ol>
+
   </div>
   }
 
@@ -41,7 +53,11 @@
     <button class="btn-secondary" (click)="viewDetails(f.id)">
       {{ selectedRecipe()?.id === f.id ? 'Hide Details' : 'View Details' }}
     </button>
-    <button class="btn-danger" (click)="remove(f.id)">Delete</button>
+
+    <button class="btn-danger" (click)="remove(f.id)">
+      Delete
+    </button>
   </div>
+
 </div>
 }

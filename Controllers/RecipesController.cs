@@ -2,7 +2,6 @@
 using AI_Recipe_Generator.Services;
 using Microsoft.AspNetCore.Mvc;
 
-
 namespace AI_Recipe_Generator.Controllers;
 
 [ApiController]
@@ -10,11 +9,16 @@ namespace AI_Recipe_Generator.Controllers;
 public class RecipesController : ControllerBase
 {
     private readonly IRecipeAiService _aiService;
+    private readonly IImageSearchService _imageService;
     private readonly ILogger<RecipesController> _logger;
 
-    public RecipesController(IRecipeAiService aiService, ILogger<RecipesController> logger)
+    public RecipesController(
+        IRecipeAiService aiService,
+        IImageSearchService imageService,
+        ILogger<RecipesController> logger)
     {
         _aiService = aiService;
+        _imageService = imageService;
         _logger = logger;
     }
 
@@ -30,6 +34,12 @@ public class RecipesController : ControllerBase
         try
         {
             var suggestions = await _aiService.SuggestRecipesAsync(request.Ingredients, cancellationToken);
+
+            await Task.WhenAll(suggestions.Select(async recipe =>
+            {
+                recipe.ImageUrl = await _imageService.FindRecipeImageAsync(recipe.Title, cancellationToken);
+            }));
+
             return Ok(suggestions);
         }
         catch (InvalidOperationException ex)

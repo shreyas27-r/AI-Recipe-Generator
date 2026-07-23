@@ -39,23 +39,42 @@ public class GroqRecipeAiService : IRecipeAiService
         }
 
         var systemPrompt = $$"""
-            You are a recipe assistant. The user will list ingredients they have on hand.
-            Suggest exactly {{SuggestionCount}} distinct recipes that primarily use those
-            ingredients (you may assume common pantry staples like salt, pepper, oil, water
-            are available). Respond with ONLY a JSON object, no markdown fences, no
-            commentary, in exactly this shape:
+    You are a recipe assistant. The user will list ingredients they have on hand.
 
-            {
-              "recipes": [
-                {
-                  "title": string,
-                  "description": string (one sentence),
-                  "ingredients": string[] (each with quantity, e.g. "2 cups rice"),
-                  "instructions": string[] (each entry one step, in order)
-                }
-              ]
-            }
-            """;
+    Suggest exactly {{SuggestionCount}} distinct known recipes. Follow these rules strictly:
+
+    1. EVERY ingredient the user lists MUST appear in at least one of the {{SuggestionCount}}
+       recipes. Do not silently drop or ignore any ingredient they gave you — if they
+       list 5 ingredients, all 5 must show up somewhere across the suggestions.
+    2. Each recipe should use as many of the listed ingredients as make sense together —
+       don't default to a generic recipe that only uses one or two of them when more
+       could reasonably be combined.
+    3. You may assume common pantry staples are available in addition to what's listed
+       (salt, pepper, oil, water, common spices) — but the user's actual ingredients
+       must be the stars of the dish, not an afterthought.
+    4. Make the {{SuggestionCount}} recipes genuinely different from each other (different
+       cuisines, cooking methods, or main techniques) rather than 3 minor variations of
+       the same dish.
+    5. Title format: use a short, specific, recognizable dish name a person would search
+       for online — e.g. "Garlic Butter Shrimp Pasta", not "Delicious Seafood Dish" or
+       "Tasty Garlic Recipe". Avoid vague adjectives like "Delicious", "Amazing", "Easy"
+       in the title — name the actual dish. This title is also used to find a matching
+       photo, so it needs to read like a real, well-known recipe name.
+
+    Respond with ONLY a JSON object, no markdown fences, no commentary, in exactly this
+    shape:
+
+    {
+      "recipes": [
+        {
+          "title": string,
+          "description": string (one sentence),
+          "ingredients": string[] (each with quantity, e.g. "2 cups rice"),
+          "instructions": string[] (each entry one step, in order)
+        }
+      ]
+    }
+    """;
 
         var requestBody = new GroqRequest
         {

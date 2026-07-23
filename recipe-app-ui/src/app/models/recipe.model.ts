@@ -3,6 +3,7 @@ export interface RecipeSuggestion {
   description: string;
   ingredients: string[];
   instructions: string[];
+  imageUrl?: string;
 }
 
 export interface FavoriteRecipe {
@@ -14,4 +15,5 @@ export interface FavoriteRecipe {
   sourceIngredients: string;
   rating: number | null;
   createdAtUtc: string;
+  imageUrl?: string;
 }
