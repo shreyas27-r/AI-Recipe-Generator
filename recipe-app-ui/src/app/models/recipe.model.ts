@@ -4,6 +4,7 @@ export interface RecipeSuggestion {
   ingredients: string[];
   instructions: string[];
   imageUrl?: string;
+  youtubeUrl?: string;
 }
 
 export interface FavoriteRecipe {
@@ -16,4 +17,5 @@ export interface FavoriteRecipe {
   rating: number | null;
   createdAtUtc: string;
   imageUrl?: string;
+  youtubeUrl?: string;
 }

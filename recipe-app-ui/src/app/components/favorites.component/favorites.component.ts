@@ -37,6 +37,7 @@ export class FavoritesComponent implements OnInit {
       return;
     }
 
+
     this.api.getById(id).subscribe(recipe => {
       this.selectedRecipe.set(recipe);
     });

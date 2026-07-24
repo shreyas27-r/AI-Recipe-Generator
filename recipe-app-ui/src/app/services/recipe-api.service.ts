@@ -22,7 +22,8 @@ export class RecipeApiService {
       description: suggestion.description,
       ingredients: suggestion.ingredients,
       instructions: suggestion.instructions,
-      imageUrl: suggestion.imageUrl,   
+      imageUrl: suggestion.imageUrl,
+      youtubeUrl: suggestion.youtubeUrl,   
       sourceIngredients
     });
   }

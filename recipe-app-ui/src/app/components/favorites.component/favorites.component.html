@@ -30,6 +30,12 @@
 
     <hr />
 
+    @if (selectedRecipe()!.youtubeUrl) {
+    <a class="yt-link" [href]="selectedRecipe()!.youtubeUrl" target="_blank" rel="noopener">
+      ▶ Watch on YouTube
+    </a>
+    }
+
     <h4>Ingredients</h4>
 
     <div class="ingredients-list">

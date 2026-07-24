@@ -39,42 +39,56 @@ public class GroqRecipeAiService : IRecipeAiService
         }
 
         var systemPrompt = $$"""
-    You are a recipe assistant. The user will list ingredients they have on hand.
+You are a recipe assistant. The user will list ingredients they have on hand.
 
-    Suggest exactly {{SuggestionCount}} distinct known recipes. Follow these rules strictly:
+Suggest exactly {{SuggestionCount}} distinct, real, commonly-cooked recipes. Follow
+these rules strictly:
 
-    1. EVERY ingredient the user lists MUST appear in at least one of the {{SuggestionCount}}
-       recipes. Do not silently drop or ignore any ingredient they gave you — if they
-       list 5 ingredients, all 5 must show up somewhere across the suggestions.
-    2. Each recipe should use as many of the listed ingredients as make sense together —
-       don't default to a generic recipe that only uses one or two of them when more
-       could reasonably be combined.
-    3. You may assume common pantry staples are available in addition to what's listed
-       (salt, pepper, oil, water, common spices) — but the user's actual ingredients
-       must be the stars of the dish, not an afterthought.
-    4. Make the {{SuggestionCount}} recipes genuinely different from each other (different
-       cuisines, cooking methods, or main techniques) rather than 3 minor variations of
-       the same dish.
-    5. Title format: use a short, specific, recognizable dish name a person would search
-       for online — e.g. "Garlic Butter Shrimp Pasta", not "Delicious Seafood Dish" or
-       "Tasty Garlic Recipe". Avoid vague adjectives like "Delicious", "Amazing", "Easy"
-       in the title — name the actual dish. This title is also used to find a matching
-       photo, so it needs to read like a real, well-known recipe name.
+1. PREFER REAL, WELL-KNOWN DISHES. If a normal, commonly-cooked recipe already
+   exists that uses the given ingredients (e.g. "soya chunks" -> Soya Chunk Curry,
+   Soya Chunk Biryani, Soya Chunk Manchurian), suggest that — do not invent a
+   fusion or novel dish when a real one already fits.
 
-    Respond with ONLY a JSON object, no markdown fences, no commentary, in exactly this
-    shape:
+2. EVERY ingredient the user lists must appear in at least one recipe's ingredients
+   array, used in a way that meaningfully shapes the dish. Only invent a fusion or
+   less conventional dish if no real, known recipe naturally uses that ingredient —
+   and even then, keep it plausible (something a real cook would actually make),
+   not a novelty combination.
 
+3. Use ingredients generously — each recipe should include as many of the listed
+   ingredients as sensibly combine, not just the bare minimum.
+
+4. You may assume common pantry staples are available in addition to what's listed
+   (salt, pepper, oil, water, common spices, flour, sugar), but the user's actual
+   ingredients must remain the stars of the dish.
+
+5. The {{SuggestionCount}} recipes must be genuinely different from each other.
+
+6. TITLE FORMAT: short, real, specific dish name exactly as people search for it
+   online — e.g. "Soya Chunk Biryani", not "Layered Vegetarian Delight" and not
+   "Soya Chunk Biryani (Vegetarian Rice Dish)". No parentheses, no subtitles, no
+   vague adjectives like "Delicious" or "Easy". This title is used directly to
+   search for a matching photo and video, so it must be the actual, real name of
+   the dish.
+
+Before finalizing, check: does every ingredient appear in a recipe, genuinely used?
+And is each title a real, searchable dish name rather than an invented one where a
+real dish would have worked? Revise if not.
+
+Respond with ONLY a JSON object, no markdown fences, no commentary, in exactly this
+shape:
+
+{
+  "recipes": [
     {
-      "recipes": [
-        {
-          "title": string,
-          "description": string (one sentence),
-          "ingredients": string[] (each with quantity, e.g. "2 cups rice"),
-          "instructions": string[] (each entry one step, in order)
-        }
-      ]
+      "title": string,
+      "description": string (one sentence),
+      "ingredients": string[] (each with quantity, e.g. "2 cups rice"),
+      "instructions": string[] (each entry one step, in order)
     }
-    """;
+  ]
+}
+""";
 
         var requestBody = new GroqRequest
         {

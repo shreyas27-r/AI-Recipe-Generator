@@ -13,6 +13,7 @@ public class RecipeSuggestionDto
     public List<string> Ingredients { get; set; } = [];
     public List<string> Instructions { get; set; } = [];
     public string? ImageUrl { get; set; }
+    public string? YoutubeUrl { get; set; }
 }
 
 // ---- Favorites CRUD ----
@@ -24,6 +25,7 @@ public class SaveFavoriteRequestDto
     public required List<string> Instructions { get; set; }
     public required string SourceIngredients { get; set; }
     public string? ImageUrl { get; set; }
+    public string? YoutubeUrl { get; set; }
 }
 
 public class RateFavoriteRequestDto
@@ -40,6 +42,7 @@ public class FavoriteRecipeDto
     public List<string> Instructions { get; set; } = [];
     public required string SourceIngredients { get; set; }
     public string? ImageUrl { get; set; }
+    public string? YoutubeUrl { get; set; }
     public int? Rating { get; set; }
     public DateTime CreatedAtUtc { get; set; }
 
@@ -52,6 +55,7 @@ public class FavoriteRecipeDto
         Instructions = System.Text.Json.JsonSerializer.Deserialize<List<string>>(r.InstructionsJson) ?? [],
         SourceIngredients = r.SourceIngredients,
         ImageUrl = r.ImageUrl,
+        YoutubeUrl = r.YoutubeUrl,
         Rating = r.Rating,
         CreatedAtUtc = r.CreatedAtUtc
     };

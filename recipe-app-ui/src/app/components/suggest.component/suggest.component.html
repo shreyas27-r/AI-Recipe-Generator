@@ -19,7 +19,15 @@
   <img class="recipe-image"
        [src]="s.imageUrl || 'assets/placeholder-food.jpg'"
        [alt]="s.title" />
+
+  @if (s.youtubeUrl) {
+  <a class="yt-link" [href]="s.youtubeUrl" target="_blank" rel="noopener">
+    ▶ Watch on YouTube
+  </a>
+  }
+
   <h3>{{ s.title }}</h3>
+
   <p class="description">{{ s.description }}</p>
 
   <h4>Ingredients</h4>

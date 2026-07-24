@@ -38,7 +38,8 @@ public class FavoritesController : ControllerBase
             IngredientsJson = System.Text.Json.JsonSerializer.Serialize(request.Ingredients),
             InstructionsJson = System.Text.Json.JsonSerializer.Serialize(request.Instructions),
             SourceIngredients = request.SourceIngredients,
-            ImageUrl = request.ImageUrl
+            ImageUrl = request.ImageUrl,
+            YoutubeUrl = request.YoutubeUrl   
         };
 
         _db.FavoriteRecipes.Add(favorite);

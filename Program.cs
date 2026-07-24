@@ -20,6 +20,8 @@ builder.Services.AddHttpClient<IRecipeAiService, GroqRecipeAiService>(client =>
 
 builder.Services.AddHttpClient<IImageSearchService, PexelsImageSearchService>();
 
+builder.Services.AddHttpClient<IVideoSearchService, YoutubeVideoSearchService>(); 
+
 const string CorsPolicy = "AllowAngularApp";
 builder.Services.AddCors(options =>
 {
